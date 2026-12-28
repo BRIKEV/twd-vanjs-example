@@ -2,7 +2,7 @@
 
 A small todo app built with [VanJS](https://vanjs.org/) and tested with [TWD (Test While Developing)](https://twd.dev/). Use it to see what TWD gives you, one step at a time.
 
-![The TWD sidebar runs a test next to the app: it fills in the form and creates a todo, and then all the tests run](docs/twd-sidebar.gif)
+![The TWD sidebar runs a test next to the app: a van drives to its last stop as todos are completed, and then all the tests run](docs/twd-sidebar.gif)
 
 Those are real tests, clicking through the real app in the browser. No backend is running: TWD mocks every request.
 
@@ -35,7 +35,7 @@ In the sidebar:
 - Set **Speed** to 300 or 600 ms to follow each step.
 - Click through the log of a test to see every query, event and assertion.
 
-Now edit [`src/twd-tests/todoList.twd.test.ts`](src/twd-tests/todoList.twd.test.ts) and save. The page reloads with your change, ready to run again.
+Now edit [`src/twd-tests/roadTrip.twd.test.ts`](src/twd-tests/roadTrip.twd.test.ts) and save. The page reloads with your change, ready to run again.
 
 All it takes is one plugin in [`vite.config.ts`](vite.config.ts), and it only runs in the dev server:
 
@@ -97,7 +97,7 @@ Some useful options:
 
 ```sh
 # Only the tests whose name matches
-npx twd-cli run --test "create a todo"
+npx twd-cli run --test "drive the van"
 
 # Look for flaky tests: slow down the CPU and repeat
 npx twd-cli run --cpu-throttle 6 --repeat 5
@@ -163,10 +163,12 @@ More: [coverage](https://twd.dev/coverage).
 ## 6. Video of a test
 
 ```sh
-npx twd-cli run --record --test "create a todo"
+npx twd-cli run --record --test "drive the van"
 ```
 
-This needs [ffmpeg](https://ffmpeg.org/) 8 or later. You get one clip per test in `.twd/report/recordings/`, without the sidebar.
+This needs [ffmpeg](https://ffmpeg.org/) 8 or later. You get one clip per test in `.twd/report/recordings/`, without the sidebar:
+
+![Recording of the test: two todos are completed, the van reaches the last stop at sunset and fireworks appear](docs/road-trip.gif)
 
 In a pull request, add the `record` label. The recording workflow then records the tests the branch added and comments a link to the videos. See it in [#1](https://github.com/BRIKEV/twd-vanjs-example/pull/1).
 
@@ -187,6 +189,7 @@ More: [recording](https://twd.dev/recording).
 contracts/               # OpenAPI spec the mocks are checked against
 src/
 ├── api/                 # API client
+├── components/          # Road trip: a van that visits a stop for every todo
 ├── views/               # Home, About and Todos views
 ├── app.ts               # Header, navigation and the current view
 ├── router.ts            # Small History API router
