@@ -1,0 +1,23 @@
+{
+  "url": "http://localhost:5173",
+  "webServer": {
+    "command": "npm run dev:ci -- --strictPort"
+  },
+  "coverage": true,
+  "contracts": [
+    {
+      "source": "./contracts/todos-3.0.json",
+      "baseUrl": "/api",
+      "mode": "error",
+      "strict": true
+    }
+  ],
+  "record": {
+    "viewport": {
+      "width": 1280,
+      "height": 1000
+    },
+    "pace": 700,
+    "postRoll": 1500
+  }
+}

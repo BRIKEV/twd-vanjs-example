@@ -1,0 +1,51 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+.DS_Store
+dist
+dist-ssr
+coverage
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+*.tsbuildinfo
+
+.eslintcache
+
+# Cypress
+/cypress/videos/
+/cypress/screenshots/
+
+# Vitest
+__screenshots__/
+
+# agent run reports (/develop)
+.twd-agent/
+
+# local Claude Code settings (the brain itself IS committed)
+.claude/settings.local.json
+
+# generated TWD contract report
+.twd/
+
+# TWD recordings (twd.dev/recording)
+twd-artifacts/
+
+# coverage (vite-plugin-istanbul / nyc)
+.nyc_output
