@@ -30,9 +30,6 @@ jobs:
       - name: Lint TWD tests
         run: npm run lint:twd
 
-      - name: Install mock service worker
-        run: npx twd-js init public --save
-
       # Starts the app from webServer in twd.config.json, and stops it afterwards.
       # That command (dev:ci) already sets NODE_ENV=production.
       - name: Run TWD tests
