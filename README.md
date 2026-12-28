@@ -2,7 +2,9 @@
 
 A small todo app built with [VanJS](https://vanjs.org/) and tested with [TWD (Test While Developing)](https://twd.dev/). Use it to see what TWD gives you, one step at a time.
 
-The tests click through the real app in the browser. No backend is running: TWD mocks every request.
+![The TWD sidebar runs a test next to the app: it fills in the form and creates a todo, and then all the tests run](docs/twd-sidebar.gif)
+
+Those are real tests, clicking through the real app in the browser. No backend is running: TWD mocks every request.
 
 | Step | What you get |
 |---|---|
@@ -166,7 +168,7 @@ npx twd-cli run --record --test "create a todo"
 
 This needs [ffmpeg](https://ffmpeg.org/) 8 or later. You get one clip per test in `.twd/report/recordings/`, without the sidebar.
 
-In a pull request, add the `record` label. The recording workflow then records the tests the branch added and comments a link to the videos.
+In a pull request, add the `record` label. The recording workflow then records the tests the branch added and comments a link to the videos. See it in [#1](https://github.com/BRIKEV/twd-vanjs-example/pull/1).
 
 The size and speed of the clips are under `record` in `twd.config.json`.
 
