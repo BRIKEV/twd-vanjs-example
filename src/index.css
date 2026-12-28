@@ -259,3 +259,315 @@ a {
 .center {
   text-align: center;
 }
+
+.error {
+  margin: 0 0 1.5rem;
+  color: var(--red-dark);
+  font-weight: 600;
+}
+
+.todo-done h3 {
+  color: var(--text-dim);
+  text-decoration: line-through;
+}
+
+.todo-check {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 2px solid var(--red);
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.todo-check:hover {
+  box-shadow: 0 0 0 4px rgba(244, 67, 54, 0.15);
+}
+
+.todo-check[aria-checked='true'] {
+  background: var(--red);
+}
+
+.todo-check[aria-checked='true']::before {
+  content: '✓';
+}
+
+/* Road trip. Everything moves from one number, --progress (0 to 100). It is
+   registered as a number so the browser can animate it. */
+@property --progress {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --at {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+.trip {
+  --road: 3.6rem;
+  --van: 9.5rem;
+  --start: 0.5rem;
+  --distance: calc(100% - var(--van) - 1.5rem);
+  position: relative;
+  height: 20rem;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: --progress 1.3s cubic-bezier(0.45, 0, 0.25, 1);
+}
+
+.trip-head {
+  position: absolute;
+  z-index: 3;
+  inset: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0.9rem 1.25rem;
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+}
+
+.trip-head h2,
+.trip-head p {
+  margin: 0;
+}
+
+.trip-head h2 {
+  font-size: 1.35rem;
+}
+
+.trip-head p {
+  font-weight: 600;
+}
+
+.trip-scene,
+.trip-scene > div {
+  position: absolute;
+  inset: 0;
+}
+
+.trip-scene {
+  background: linear-gradient(#2f8fc9, #8fd3f4 50%, #ffe0b2 85%);
+}
+
+.trip-scene .trip-night {
+  opacity: calc(var(--progress) / 100);
+  background:
+    radial-gradient(1.5px 1.5px at 12% 22%, #fff, transparent),
+    radial-gradient(1px 1px at 27% 34%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 41% 14%, #fff, transparent),
+    radial-gradient(1px 1px at 55% 30%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 68% 18%, #fff, transparent),
+    radial-gradient(1px 1px at 83% 28%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 93% 12%, #fff, transparent),
+    linear-gradient(#141b4d, #5b2a6e 45%, #f4511e 85%);
+}
+
+.trip-scene .trip-sun {
+  inset: calc(14% + var(--progress) * 0.52%) auto auto calc(58% + var(--progress) * 0.12%);
+  width: 4.2rem;
+  height: 4.2rem;
+  border-radius: 50%;
+  background: #ffeb3b;
+  box-shadow: 0 0 50px 12px rgba(255, 193, 7, 0.65);
+}
+
+.trip-scene .trip-hills {
+  inset: auto 0 var(--road);
+  background-repeat: repeat-x;
+}
+
+.trip-scene .trip-hills-far {
+  height: 7rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 112' preserveAspectRatio='none'%3E%3Cpath d='M0 112V70L70 22l60 44 70-58 90 74 60-40 80 50 70-62 100 62v20z' fill='%23546e8f'/%3E%3C/svg%3E");
+  background-size: 37.5rem 100%;
+  background-position-x: calc(var(--progress) * -1.2px);
+}
+
+.trip-scene .trip-hills-near {
+  height: 4rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 64' preserveAspectRatio='none'%3E%3Cpath d='M0 64V34Q60 2 120 30t120 4 120-8 120 8v30z' fill='%232e6b4f'/%3E%3C/svg%3E");
+  background-size: 30rem 100%;
+  background-position-x: calc(var(--progress) * -3px);
+}
+
+.trip-scene .trip-road {
+  inset: auto 0 0;
+  height: var(--road);
+  border-top: 4px solid #cfd8dc;
+  background:
+    repeating-linear-gradient(90deg, #ffd54f 0 2.2rem, transparent 0 4.4rem) 0 62% / 100% 4px no-repeat,
+    #37414a;
+}
+
+.trip-van {
+  position: absolute;
+  z-index: 2;
+  bottom: 1rem;
+  left: calc(var(--start) + var(--distance) * var(--progress) / 100);
+  width: var(--van);
+  overflow: visible;
+  animation: trip-idle 0.35s ease-in-out infinite alternate;
+}
+
+/* The wheels turn with the distance, forwards and backwards */
+.trip-wheel {
+  overflow: visible;
+}
+
+.trip-wheel > * {
+  transform: rotate(calc(var(--progress) * 26deg));
+}
+
+.trip-beam {
+  fill: #fff59d;
+  opacity: calc((var(--progress) - 50) / 130);
+}
+
+.trip-sign {
+  position: absolute;
+  bottom: calc(var(--road) + 3.4rem);
+  left: calc(var(--start) + var(--distance) * var(--at) / 100 + var(--van) / 2);
+  max-width: 9.5rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  background: #fff;
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 700;
+  transform: translateX(-50%);
+  transition: --at 0.8s ease, background 0.4s 0.9s, color 0.4s 0.9s;
+}
+
+.trip-sign::before {
+  content: attr(data-title);
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The post */
+.trip-sign::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: calc(50% - 2px);
+  width: 4px;
+  height: 3.4rem;
+  background: #cfd8dc;
+}
+
+.trip-sign.visited {
+  background: #1b7f3b;
+  color: #fff;
+}
+
+.trip-sign.visited::before {
+  content: '✓ ' attr(data-title);
+}
+
+.trip-arrival p {
+  position: absolute;
+  z-index: 3;
+  top: 3.6rem;
+  left: 50%;
+  margin: 0;
+  padding: 0.6rem 1.4rem;
+  border-radius: 999px;
+  background: #fff;
+  white-space: nowrap;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  transform: translateX(-50%);
+  animation: trip-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 0.9s both;
+}
+
+.trip-arrival strong {
+  color: var(--red-dark);
+}
+
+.trip-sky span {
+  position: absolute;
+  z-index: 1;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  opacity: 0;
+  box-shadow:
+    58px 0px hsl(var(--hue) 100% 70%),
+    52px 25px hsl(var(--hue) 100% 70%),
+    36px 45px hsl(var(--hue) 100% 70%),
+    13px 57px hsl(var(--hue) 100% 70%),
+    -13px 57px hsl(var(--hue) 100% 70%),
+    -36px 45px hsl(var(--hue) 100% 70%),
+    -52px 25px hsl(var(--hue) 100% 70%),
+    -58px 0px hsl(var(--hue) 100% 70%),
+    -52px -25px hsl(var(--hue) 100% 70%),
+    -36px -45px hsl(var(--hue) 100% 70%),
+    -13px -57px hsl(var(--hue) 100% 70%),
+    13px -57px hsl(var(--hue) 100% 70%),
+    36px -45px hsl(var(--hue) 100% 70%),
+    52px -25px hsl(var(--hue) 100% 70%),
+    34px 0px hsl(var(--hue) 100% 85%),
+    26px 22px hsl(var(--hue) 100% 85%),
+    6px 33px hsl(var(--hue) 100% 85%),
+    -17px 29px hsl(var(--hue) 100% 85%),
+    -32px 12px hsl(var(--hue) 100% 85%),
+    -32px -12px hsl(var(--hue) 100% 85%),
+    -17px -29px hsl(var(--hue) 100% 85%),
+    6px -33px hsl(var(--hue) 100% 85%),
+    26px -22px hsl(var(--hue) 100% 85%);
+  animation: trip-firework 1.6s ease-out 3;
+}
+
+@keyframes trip-idle {
+  to {
+    translate: 0 -1.5px;
+  }
+}
+
+@keyframes trip-pop {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+
+@keyframes trip-firework {
+  0% {
+    opacity: 0;
+    transform: scale(0.05);
+  }
+  15% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.15) translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trip,
+  .trip * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,18 +1,27 @@
 import van from 'vanjs-core'
+import { RoadTrip, type Stop } from '../components/road-trip'
 import {
   fetchTodos,
   createTodo,
   deleteTodo,
-  type Todo,
+  setTodoDone,
 } from '../api/todos'
 
-const { button, div, form, h1, h2, h3, input, label, p, textarea } = van.tags
+const { button, div, form, h1, h2, h3, input, label, p, span, textarea } = van.tags
 
-const TodoCard = (todo: Todo, onDelete: (id: string) => void) =>
+const TodoCard = (todo: Stop, onToggle: (todo: Stop) => void, onDelete: (id: string) => void) =>
   div(
-    { class: 'card' },
+    { class: () => (todo.done.val ? 'card todo-done' : 'card') },
     div(
       { class: 'todo-head' },
+      button({
+        type: 'button',
+        role: 'checkbox',
+        class: 'todo-check',
+        'aria-checked': () => String(todo.done.val),
+        'aria-label': `Complete ${todo.title}`,
+        onclick: () => onToggle(todo),
+      }),
       h3(todo.title),
       button({ class: 'button button-danger', onclick: () => onDelete(todo.id) }, 'Delete'),
     ),
@@ -21,9 +30,10 @@ const TodoCard = (todo: Todo, onDelete: (id: string) => void) =>
   )
 
 export const TodosView = () => {
-  const todos = van.state<Todo[]>([])
+  const todos = van.state<Stop[]>([])
   const isLoading = van.state(true)
   const loadFailed = van.state(false)
+  const updateError = van.state('')
 
   const title = van.state('')
   const description = van.state('')
@@ -33,7 +43,8 @@ export const TodosView = () => {
     isLoading.val = true
     loadFailed.val = false
     try {
-      todos.val = await fetchTodos()
+      // `done` is a state of its own, so completing a todo updates only what shows it.
+      todos.val = (await fetchTodos()).map((todo) => ({ ...todo, done: van.state(todo.done ?? false) }))
     } catch (error) {
       console.error('Failed to load todos:', error)
       loadFailed.val = true
@@ -63,6 +74,17 @@ export const TodosView = () => {
     }
   }
 
+  const onToggle = async (todo: Stop) => {
+    updateError.val = ''
+    try {
+      const updated = await setTodoDone(todo.id, !todo.done.val)
+      todo.done.val = updated.done ?? false
+    } catch (error) {
+      console.error('Failed to update todo:', error)
+      updateError.val = `Could not update "${todo.title}". Try again.`
+    }
+  }
+
   const onDelete = async (id: string) => {
     try {
       await deleteTodo(id)
@@ -84,6 +106,8 @@ export const TodosView = () => {
   return div(
     { class: 'todos' },
     h1({ class: 'todos-title' }, 'My Todos'),
+    RoadTrip(todos),
+    () => (updateError.val ? p({ class: 'error', role: 'alert' }, updateError) : span()),
     div(
       { class: 'todos-grid' },
       div(
@@ -150,7 +174,7 @@ export const TodosView = () => {
           }
           // A binding function returns one node, so the cards go in a wrapper.
           // The wrapper uses display: contents, so the cards stay direct flex items of .list.
-          return div({ class: 'todo-items' }, todos.val.map((todo) => TodoCard(todo, onDelete)))
+          return div({ class: 'todo-items' }, todos.val.map((todo) => TodoCard(todo, onToggle, onDelete)))
         },
       ),
     ),

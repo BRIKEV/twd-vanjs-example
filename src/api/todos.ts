@@ -5,6 +5,7 @@ export interface Todo {
   title: string
   description: string
   date: string
+  done?: boolean
 }
 
 export interface NewTodo {
@@ -36,3 +37,10 @@ export const createTodo = (todo: NewTodo) =>
 
 export const deleteTodo = (id: string) =>
   request<void>(`/todos/${id}`, { method: 'DELETE' })
+
+export const setTodoDone = (id: string, done: boolean) =>
+  request<Todo>(`/todos/${id}`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ done }),
+  })
