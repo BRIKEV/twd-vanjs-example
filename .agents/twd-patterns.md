@@ -72,7 +72,7 @@ afterEach(() => {
 });
 ```
 
-Mock `GET /api/todos` with the new list before an action that changes a todo: after a create or a delete, the view loads the list again.
+Mock `GET /api/todos` with the new list before an action that creates or deletes a todo: after a create or a delete, the view loads the list again. Completing or reopening a todo (`PATCH /api/todos/:id`) does not: the view uses the response.
 
 ## API Service Types
 

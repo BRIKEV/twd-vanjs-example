@@ -1,0 +1,23 @@
+[
+  {
+    "id": "1",
+    "title": "Pack the van",
+    "description": "Tent, stove and way too many snacks",
+    "date": "2027-06-10",
+    "done": true
+  },
+  {
+    "id": "2",
+    "title": "Fill the tank",
+    "description": "And check the tires while you are there",
+    "date": "2027-06-11",
+    "done": false
+  },
+  {
+    "id": "3",
+    "title": "Reach the lake",
+    "description": "In time for the fireworks",
+    "date": "2027-06-12",
+    "done": false
+  }
+]

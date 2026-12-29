@@ -68,6 +68,41 @@
             "description": "Todo deleted"
           }
         }
+      },
+      "patch": {
+        "operationId": "updateTodo",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TodoUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Updated todo",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Todo"
+                }
+              }
+            }
+          }
+        }
       }
     }
   },
@@ -75,7 +110,12 @@
     "schemas": {
       "Todo": {
         "type": "object",
-        "required": ["id", "title", "description", "date"],
+        "required": [
+          "id",
+          "title",
+          "description",
+          "date"
+        ],
         "properties": {
           "id": {
             "type": "string"
@@ -88,12 +128,19 @@
           },
           "date": {
             "type": "string"
+          },
+          "done": {
+            "type": "boolean"
           }
         }
       },
       "NewTodo": {
         "type": "object",
-        "required": ["title", "description", "date"],
+        "required": [
+          "title",
+          "description",
+          "date"
+        ],
         "properties": {
           "title": {
             "type": "string"
@@ -103,6 +150,17 @@
           },
           "date": {
             "type": "string"
+          }
+        }
+      },
+      "TodoUpdate": {
+        "type": "object",
+        "required": [
+          "done"
+        ],
+        "properties": {
+          "done": {
+            "type": "boolean"
           }
         }
       }
