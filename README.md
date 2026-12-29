@@ -2,7 +2,7 @@
 
 A small todo app built with [VanJS](https://vanjs.org/) and tested with [TWD (Test While Developing)](https://twd.dev/). Use it to see what TWD gives you, one step at a time.
 
-![The TWD sidebar runs a test next to the app: it fills in the form and creates a todo, and then all the tests run](docs/twd-sidebar.gif)
+![TWD sidebar running in-browser tests in a VanJS todo app: a test fills in the form and creates a todo, and then all the tests run](docs/twd-sidebar.gif)
 
 Those are real tests, clicking through the real app in the browser. No backend is running: TWD mocks every request.
 
